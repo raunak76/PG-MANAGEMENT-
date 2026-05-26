@@ -1,0 +1,28 @@
+.next/dev/types/validator.ts(225,31): error TS2344: Type 'typeof import("C:/Users/Raunak Kumar/OneDrive/Desktop/PG MANAGEMENT/my-apps/app/api/admin/complaints/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/admin/complaints">'.
+  Types of property 'PATCH' are incompatible.
+    Type '(req: Request, { params }: { params: Promise<{ id: string; }>; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ complaint: { id: string; studentId: string; title: string; ... 6 more ...; updatedAt: Date; }; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{}>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{}>; }' is not assignable to type '{ params: Promise<{ id: string; }>; }'.
+          Types of property 'params' are incompatible.
+            Type 'Promise<{}>' is not assignable to type 'Promise<{ id: string; }>'.
+              Property 'id' is missing in type '{}' but required in type '{ id: string; }'.
+.next/types/validator.ts(225,31): error TS2344: Type 'typeof import("C:/Users/Raunak Kumar/OneDrive/Desktop/PG MANAGEMENT/my-apps/app/api/admin/complaints/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/admin/complaints">'.
+  Types of property 'PATCH' are incompatible.
+    Type '(req: Request, { params }: { params: Promise<{ id: string; }>; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ complaint: { id: string; studentId: string; title: string; ... 6 more ...; updatedAt: Date; }; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{}>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{}>; }' is not assignable to type '{ params: Promise<{ id: string; }>; }'.
+          Types of property 'params' are incompatible.
+            Type 'Promise<{}>' is not assignable to type 'Promise<{ id: string; }>'.
+              Property 'id' is missing in type '{}' but required in type '{ id: string; }'.
+app/admin/mess/page.tsx(61,29): error TS2322: Type '{ children: (false | Element)[]; key: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"; style: { border: string | undefined; position: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
+app/admin/rooms/[id]/page.tsx(39,13): error TS2322: Type '{ children: (false | Element | null)[]; style: { marginBottom: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
+app/admin/rooms/[id]/page.tsx(64,86): error TS2322: Type '{ children: "available" | "occupied" | "maintenance"; variant: "available" | "occupied" | "maintenance"; style: { fontSize: string; padding: string; }; }' is not assignable to type 'IntrinsicAttributes & BadgeProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & BadgeProps'.
+app/admin/students/[id]/page.tsx(38,13): error TS2322: Type '{ children: Element; style: { marginBottom: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
+app/student/room/page.tsx(47,13): error TS2322: Type '{ children: Element[]; style: { marginBottom: string; overflow: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
+app/student/room/page.tsx(103,15): error TS2322: Type '{ children: Element[]; style: { marginTop: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.

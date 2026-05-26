@@ -1,0 +1,10 @@
+
+> stayease-pg-management@0.1.0 db:push
+> drizzle-kit push
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\drizzle.config.ts'
+Using '@neondatabase/serverless' driver for database querying
+ Warning  '@neondatabase/serverless' can only connect to remote Neon/Vercel Postgres/Supabase instances through a websocket
+[⣷] Pulling schema from database...
+[2K[1G[⣷] Pulling schema from database...
