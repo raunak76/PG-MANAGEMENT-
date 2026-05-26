@@ -1,18 +1,11 @@
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
-import { users, complaints } from '@/lib/db/schema';
+import { complaints } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
-
-async function requireAdmin() {
-  const { userId } = await auth();
-  if (!userId) return null;
-  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
-  return user?.role === 'admin' ? user : null;
-}
+import { getAdminContext } from '@/lib/auth';
 
 export async function GET() {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const allComplaints = await db.query.complaints.findMany({
@@ -31,7 +24,7 @@ export async function GET() {
 
 // PATCH /api/admin/complaints — update status/response
 export async function PATCH(req: Request) {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const { id, status, adminResponse } = await req.json();

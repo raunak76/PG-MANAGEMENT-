@@ -1,0 +1,627 @@
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\analytics\page.tsx
+   7:14  warning  'TrendingUp' is defined but never used                 @typescript-eslint/no-unused-vars
+   7:26  warning  'Percent' is defined but never used                    @typescript-eslint/no-unused-vars
+   7:50  warning  'Users' is defined but never used                      @typescript-eslint/no-unused-vars
+   8:17  warning  'ArrowDownRight' is defined but never used             @typescript-eslint/no-unused-vars
+   9:3   warning  'Calendar' is defined but never used                   @typescript-eslint/no-unused-vars
+   9:13  warning  'ChevronRight' is defined but never used               @typescript-eslint/no-unused-vars
+   9:47  warning  'Filter' is defined but never used                     @typescript-eslint/no-unused-vars
+  68:10  warning  'selectedMonth' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  68:25  warning  'setSelectedMonth' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  93:14  warning  'err' is defined but never used                        @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\billing\BillingClient.tsx
+    9:27  warning  'QrCode' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   16:17  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   17:13  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   18:21  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   20:10  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  152:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  196:9   warning  'upiQrUrl' is assigned a value but never used                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+  247:74  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  247:96  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  612:22  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  755:26  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\branding\page.tsx
+    7:22  warning  'ShieldAlert' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+    7:35  warning  'UploadCloud' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+    8:35  warning  'Check' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   25:5   error    Error: Cannot access variable before it is declared
+
+`fetchBranding` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\branding\page.tsx:25:5
+  23 |
+  24 |   useEffect(() => {
+> 25 |     fetchBranding();
+     |     ^^^^^^^^^^^^^ `fetchBranding` accessed before it is declared
+  26 |   }, []);
+  27 |
+  28 |   async function fetchBranding() {
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\branding\page.tsx:28:3
+  26 |   }, []);
+  27 |
+> 28 |   async function fetchBranding() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 30 |     try {
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 48 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 49 |   }
+     | ^^^^ `fetchBranding` is declared here
+  50 |
+  51 |   const handleSubmit = async (e: React.FormEvent) => {
+  52 |     e.preventDefault();  react-hooks/immutability
+   44:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   70:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  139:30  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react/no-unescaped-entities
+  139:37  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react/no-unescaped-entities
+  265:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @next/next/no-img-element
+  289:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @next/next/no-img-element
+  322:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\broadcasts\page.tsx
+    5:16  warning  'CardHeader' is defined but never used    @typescript-eslint/no-unused-vars
+    5:28  warning  'CardTitle' is defined but never used     @typescript-eslint/no-unused-vars
+    9:31  warning  'Check' is defined but never used         @typescript-eslint/no-unused-vars
+    9:41  warning  'ShieldAlert' is defined but never used   @typescript-eslint/no-unused-vars
+   65:14  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+  127:14  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+  147:14  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+  374:68  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\complaints\page.tsx
+   8:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\dashboard\page.tsx
+    2:10  warning  'users' is defined but never used                                @typescript-eslint/no-unused-vars
+    9:26  warning  'formatDate' is defined but never used                           @typescript-eslint/no-unused-vars
+   67:23  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   68:25  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   80:19  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  105:29  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  105:36  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\expenses\ExpenseTrackerClient.tsx
+    5:10  warning  'Badge' is defined but never used                 @typescript-eslint/no-unused-vars
+   41:3   warning  'initialTotalExpenses' is defined but never used  @typescript-eslint/no-unused-vars
+   42:3   warning  'initialNetProfit' is defined but never used      @typescript-eslint/no-unused-vars
+   96:19  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  153:19  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\gate-passes\page.tsx
+     5:10  warning  'Card' is defined but never used                                 @typescript-eslint/no-unused-vars
+     7:13  warning  'CheckCircle2' is defined but never used                         @typescript-eslint/no-unused-vars
+     8:11  warning  'Calendar' is defined but never used                             @typescript-eslint/no-unused-vars
+     8:43  warning  'UserCheck' is defined but never used                            @typescript-eslint/no-unused-vars
+     9:24  warning  'Filter' is defined but never used                               @typescript-eslint/no-unused-vars
+     9:38  warning  'User' is defined but never used                                 @typescript-eslint/no-unused-vars
+    13:10  warning  'formatDate' is defined but never used                           @typescript-eslint/no-unused-vars
+    98:14  warning  'err' is defined but never used                                  @typescript-eslint/no-unused-vars
+   112:46  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   149:15  warning  'data' is assigned a value but never used                        @typescript-eslint/no-unused-vars
+   173:14  warning  'error' is defined but never used                                @typescript-eslint/no-unused-vars
+   216:14  warning  'err' is defined but never used                                  @typescript-eslint/no-unused-vars
+  1346:68  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  1359:64  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  1373:68  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  1397:40  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  1507:33  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  1507:47  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  1585:48  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  1585:59  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  1705:54  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  1705:76  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\layout.tsx
+  21:72  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\layout.tsx:21:72
+  19 |     if (subscription) {
+  20 |       expiryDate = new Date(subscription.endDate);
+> 21 |       if (subscription.status === 'expired' || expiryDate.getTime() <= Date.now()) {
+     |                                                                        ^^^^^^^^^^ Cannot call impure function
+  22 |         isExpired = true;
+  23 |       }
+  24 |     }  react-hooks/purity
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\payments\page.tsx
+    2:10  warning  'payments' is defined but never used      @typescript-eslint/no-unused-vars
+   32:26  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   76:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  111:47  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\reminders\page.tsx
+    9:3   warning  'Trash2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    9:11  warning  'Plus' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  104:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  134:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\reminders\page.tsx:134:9
+  132 |     if (selectedStudent && config) {
+  133 |       if (selectedChannel === 'whatsapp') {
+> 134 |         setCustomMsg(formatTemplate(config.templates.whatsapp, selectedStudent));
+      |         ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  135 |       } else if (selectedChannel === 'email') {
+  136 |         setCustomMsg(formatTemplate(config.templates.email, selectedStudent));
+  137 |       } else if (selectedChannel === 'sms') {  react-hooks/set-state-in-effect
+  172:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+  209:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  668:68  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\rooms\[id]\page.tsx
+    2:17   warning  'students' is defined but never used      @typescript-eslint/no-unused-vars
+    2:27   warning  'payments' is defined but never used      @typescript-eslint/no-unused-vars
+  131:174  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\rooms\page.tsx
+   8:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\staff\page.tsx
+    7:20  warning  'ShieldCheck' is defined but never used  @typescript-eslint/no-unused-vars
+    7:33  warning  'Mail' is defined but never used         @typescript-eslint/no-unused-vars
+    7:39  warning  'UserCheck' is defined but never used    @typescript-eslint/no-unused-vars
+   60:14  warning  'err' is defined but never used          @typescript-eslint/no-unused-vars
+   97:14  warning  'err' is defined but never used          @typescript-eslint/no-unused-vars
+  117:14  warning  'err' is defined but never used          @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\students\AddStudentModal.tsx
+    5:16  warning  'CreditCard' is defined but never used    @typescript-eslint/no-unused-vars
+  129:14  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+  129:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  367:59  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  383:64  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\students\[id]\page.tsx
+    2:20   warning  'rooms' is defined but never used         @typescript-eslint/no-unused-vars
+    9:31   warning  'Calendar' is defined but never used      @typescript-eslint/no-unused-vars
+    9:58   warning  'UserCheck' is defined but never used     @typescript-eslint/no-unused-vars
+  276:174  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  329:72   error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\students\page.tsx
+   2:10  warning  'students' is defined but never used      @typescript-eslint/no-unused-vars
+   2:20  warning  'rooms' is defined but never used         @typescript-eslint/no-unused-vars
+   7:27  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   8:18  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  58:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  83:67  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\super-admin\SuperAdminClient.tsx
+    7:3   warning  'Calendar' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    7:13  warning  'CheckCircle' is defined but never used                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    7:39  warning  'Sparkles' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    7:49  warning  'Building' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    8:8   warning  'Check' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+    8:42  warning  'HelpCircle' is defined but never used                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   10:38  warning  'timeAgo' is defined but never used                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+   25:26  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   26:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   27:20  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   88:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  143:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  688:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\super-admin\page.tsx
+  3:35  warning  'users' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\admin\support\page.tsx
+   8:15  warning  'ShieldCheck' is defined but never used  @typescript-eslint/no-unused-vars
+   8:41  warning  'CheckCircle' is defined but never used  @typescript-eslint/no-unused-vars
+  60:14  warning  'err' is defined but never used          @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\branding\route.ts
+  26:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\broadcasts\[id]\route.ts
+  34:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  56:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\broadcasts\route.ts
+  26:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\complaints\route.ts
+  32:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\electricity\split\route.ts
+   3:20  warning  'rooms' is defined but never used         @typescript-eslint/no-unused-vars
+   4:14  warning  'and' is defined but never used           @typescript-eslint/no-unused-vars
+  88:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\expenses\route.ts
+  14:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\gate-passes\[id]\route.ts
+  75:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\gate-passes\route.ts
+    3:32  warning  'users' is defined but never used         @typescript-eslint/no-unused-vars
+  177:17  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  260:17  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\mess\route.ts
+  22:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  75:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\payment-config\route.ts
+   2:10  warning  'requireAdmin' is defined but never used    @typescript-eslint/no-unused-vars
+   2:24  warning  'requireStudent' is defined but never used  @typescript-eslint/no-unused-vars
+  30:27  warning  'req' is defined but never used             @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\reminders\route.ts
+  124:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  149:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\reminders\send\route.ts
+  25:24  warning  'paymentId' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  65:17  error    Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\rooms\[id]\route.ts
+    3:17  warning  'students' is defined but never used      @typescript-eslint/no-unused-vars
+   66:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  102:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\rooms\route.ts
+  3:10  warning  'eq' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\staff\[id]\route.ts
+  40:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\staff\route.ts
+   49:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  101:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\students\[id]\route.ts
+    5:14  warning  'and' is defined but never used           @typescript-eslint/no-unused-vars
+    5:19  warning  'ne' is defined but never used            @typescript-eslint/no-unused-vars
+  271:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\students\route.ts
+   41:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   64:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   71:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   89:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  124:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\subscription\route.ts
+  65:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  90:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\admin\visitors\[id]\route.ts
+  36:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\auth\signup\route.ts
+  12:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\student\broadcasts\route.ts
+  39:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  98:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\student\gate-passes\route.ts
+    3:32  warning  'users' is defined but never used         @typescript-eslint/no-unused-vars
+   64:17  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  119:17  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  165:17  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\student\mess-feedback\route.ts
+  28:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\student\profile\route.ts
+  25:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\student\visitors\route.ts
+  31:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\subscription\renew\route.ts
+  23:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\subscription\request-payment\route.ts
+  66:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\subscription\upgrade\route.ts
+  27:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\api\subscription\verify\route.ts
+  70:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\create-account\page.tsx
+  4:47  warning  'ArrowRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\onboarding\page.tsx
+  35:78  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\page.tsx
+  10:19  warning  'sessionClaims' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\pricing\PricingClient.tsx
+    6:93  warning  'QrCode' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   19:9   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   20:24  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  163:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  187:9   warning  'upiQrUrl' is assigned a value but never used                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+  309:23  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  465:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  599:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\sign-in\[[...sign-in]]\page.tsx
+  8:28  warning  'Sparkles' is defined but never used    @typescript-eslint/no-unused-vars
+  8:38  warning  'User' is defined but never used        @typescript-eslint/no-unused-vars
+  8:44  warning  'HelpCircle' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student-login\page.tsx
+  4:10  warning  'Button' is defined but never used    @typescript-eslint/no-unused-vars
+  6:34  warning  'Sparkles' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\StudentDashboardClient.tsx
+   11:37   warning  'Info' is defined but never used                                 @typescript-eslint/no-unused-vars
+   68:14   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   69:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   70:18   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  144:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  174:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  198:9    warning  'pendingPayments' is assigned a value but never used             @typescript-eslint/no-unused-vars
+  309:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  508:59   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  508:85   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  552:58   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  552:101  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  645:58   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  722:29   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  822:49   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  855:94   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  892:31   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  892:43   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  978:123  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\broadcasts\page.tsx
+   8:22  warning  'ShieldAlert' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  29:5   error    Error: Cannot access variable before it is declared
+
+`fetchBroadcasts` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\broadcasts\page.tsx:29:5
+  27 |
+  28 |   useEffect(() => {
+> 29 |     fetchBroadcasts();
+     |     ^^^^^^^^^^^^^^^ `fetchBroadcasts` accessed before it is declared
+  30 |   }, []);
+  31 |
+  32 |   async function fetchBroadcasts() {
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\broadcasts\page.tsx:32:3
+  30 |   }, []);
+  31 |
+> 32 |   async function fetchBroadcasts() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 34 |     try {
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 46 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 47 |   }
+     | ^^^^ `fetchBroadcasts` is declared here
+  48 |
+  49 |   async function markAsRead(id: string) {
+  50 |     try {  react-hooks/immutability
+  42:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\complaints\new\page.tsx
+  57:127  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\complaints\page.tsx
+  7:10  warning  'MessageSquare' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\gate-passes\page.tsx
+    5:10  warning  'Card' is defined but never used                                 @typescript-eslint/no-unused-vars
+    7:3   warning  'Sparkles' is defined but never used                             @typescript-eslint/no-unused-vars
+    8:3   warning  'MapPin' is defined but never used                               @typescript-eslint/no-unused-vars
+    8:23  warning  'ArrowRight' is defined but never used                           @typescript-eslint/no-unused-vars
+   10:9   warning  'Check' is defined but never used                                @typescript-eslint/no-unused-vars
+   10:16  warning  'HelpCircle' is defined but never used                           @typescript-eslint/no-unused-vars
+   10:47  warning  'Hash' is defined but never used                                 @typescript-eslint/no-unused-vars
+   11:3   warning  'ChevronRight' is defined but never used                         @typescript-eslint/no-unused-vars
+   11:17  warning  'ArrowUpRight' is defined but never used                         @typescript-eslint/no-unused-vars
+   11:31  warning  'ShieldCheck' is defined but never used                          @typescript-eslint/no-unused-vars
+   11:44  warning  'User' is defined but never used                                 @typescript-eslint/no-unused-vars
+   11:50  warning  'CalendarClock' is defined but never used                        @typescript-eslint/no-unused-vars
+   78:14  warning  'err' is defined but never used                                  @typescript-eslint/no-unused-vars
+  128:14  warning  'err' is defined but never used                                  @typescript-eslint/no-unused-vars
+  153:14  warning  'err' is defined but never used                                  @typescript-eslint/no-unused-vars
+  501:92  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  590:31  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  590:48  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\mess\page.tsx
+  46:16  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\page.tsx
+   10:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   11:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   37:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   78:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  128:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  149:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  159:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  168:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\payments\page.tsx
+  25:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  95:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\app\student\room\page.tsx
+  12:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\clear.js
+  1:18  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:27  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  4:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\AdminPaymentsManager.tsx
+   63:10  warning  'upiConfig' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  154:11  warning  'studentName' is assigned a value but never used                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  155:11  warning  'studentId' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  156:11  warning  'roomNumber' is assigned a value but never used                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  586:53  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  870:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\AdminSidebar.tsx
+  40:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\AssignRoomForm.tsx
+  6:10  warning  'formatCurrency' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\ComplaintsManager.tsx
+    7:66  warning  'ArrowRight' is defined but never used                 @typescript-eslint/no-unused-vars
+   76:13  warning  'updatedComplaint' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  120:53  error    Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  236:55  error    Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  237:53  error    Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\MessFeedbackViewer.tsx
+    4:16  warning  'CardHeader' is defined but never used                           @typescript-eslint/no-unused-vars
+    4:28  warning  'CardTitle' is defined but never used                            @typescript-eslint/no-unused-vars
+    5:10  warning  'Badge' is defined but never used                                @typescript-eslint/no-unused-vars
+    6:10  warning  'formatCurrency' is defined but never used                       @typescript-eslint/no-unused-vars
+  212:23  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  212:40  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\MessManager.tsx
+   6:10  warning  'Badge' is defined but never used         @typescript-eslint/no-unused-vars
+   7:10  warning  'Utensils' is defined but never used      @typescript-eslint/no-unused-vars
+  50:67  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\RoomsManager.tsx
+    7:41  warning  'Layers' is defined but never used        @typescript-eslint/no-unused-vars
+  319:64  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  333:60  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  345:62  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  409:52  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  674:66  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\StudentOperationalManager.tsx
+    7:10   warning  'formatCurrency' is defined but never used                       @typescript-eslint/no-unused-vars
+    9:3    warning  'User' is defined but never used                                 @typescript-eslint/no-unused-vars
+    9:9    warning  'Phone' is defined but never used                                @typescript-eslint/no-unused-vars
+    9:16   warning  'CreditCard' is defined but never used                           @typescript-eslint/no-unused-vars
+  101:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  133:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  154:19   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  417:127  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  515:31   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  515:44   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\admin\StudentsListManager.tsx
+  102:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  190:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  232:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\auth\SignupForm.tsx
+    8:32  warning  'Building2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+    8:55  warning  'CheckCircle2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   41:5   warning  'trigger' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+   57:9   warning  'email' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   57:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\auth\SignupForm.tsx:57:17
+  55 |   });
+  56 |
+> 57 |   const email = watch('email');
+     |                 ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  58 |
+  59 |   // Check email availability
+  60 |   const checkEmailAvailability = useCallback(async (e: React.FocusEvent<HTMLInputElement>) => {  react-hooks/incompatible-library
+  342:9   error    Do not use an `<a>` element to navigate to `/sign-in/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @next/next/no-html-link-for-pages
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\student\StudentAnnouncements.tsx
+  28:5  error  Error: Cannot access variable before it is declared
+
+`fetchBroadcasts` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\student\StudentAnnouncements.tsx:28:5
+  26 |
+  27 |   useEffect(() => {
+> 28 |     fetchBroadcasts();
+     |     ^^^^^^^^^^^^^^^ `fetchBroadcasts` accessed before it is declared
+  29 |   }, []);
+  30 |
+  31 |   async function fetchBroadcasts() {
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\student\StudentAnnouncements.tsx:31:3
+  29 |   }, []);
+  30 |
+> 31 |   async function fetchBroadcasts() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 32 |     try {
+     | ^^^^^^^^^
+> 33 |       const res = await fetch('/api/student/broadcasts');
+     …
+     | ^^^^^^^^^
+> 42 |     }
+     | ^^^^^^^^^
+> 43 |   }
+     | ^^^^ `fetchBroadcasts` is declared here
+  44 |
+  45 |   async function markAsRead(id: string) {
+  46 |     try {  react-hooks/immutability
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\student\StudentPaymentsManager.tsx
+   60:11  warning  'roomNumber' is assigned a value but never used                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  265:21  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  360:63  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  461:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  562:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\student\StudentSidebar.tsx
+  197:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\ui\Avatar.tsx
+  26:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\components\ui\DashboardLayout.tsx
+  16:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\lib\db\index.ts
+   9:17  error    A `require()` style import is forbidden   @typescript-eslint/no-require-imports
+  13:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:54  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:69  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:56  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:12  warning  'e' is defined but never used             @typescript-eslint/no-unused-vars
+
+C:\Users\Raunak Kumar\OneDrive\Desktop\PG MANAGEMENT\my-apps\lib\db\subscription-helper.ts
+  137:26  error  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+  157:52  error  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+  399:9   error  'adminId' is never reassigned. Use 'const' instead  prefer-const
+
+✖ 333 problems (182 errors, 151 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

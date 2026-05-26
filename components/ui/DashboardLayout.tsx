@@ -13,8 +13,7 @@ export function DashboardLayout({ sidebar, children, portalType }: DashboardLayo
   const [isOpen, setIsOpen] = useState(false);
 
   // Clone sidebar component and inject isOpen and onClose props
-  const sidebarWithProps = React.cloneElement(sidebar, {
-    // @ts-ignore
+  const sidebarWithProps = React.cloneElement(sidebar as any, {
     isOpen,
     onClose: () => setIsOpen(false),
   });

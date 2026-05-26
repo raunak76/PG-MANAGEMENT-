@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (isExpired && !isBillingRoute) {
     return (
-      <DashboardLayout sidebar={<AdminSidebar isSuperAdmin={isSuper} />} portalType="admin">
+      <DashboardLayout sidebar={<AdminSidebar isSuperAdmin={isSuper} user={user} />} portalType="admin">
         <div style={{ background: '#0a1628', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 56px)', padding: '2rem' }}>
           <div style={{
             background: '#0d1f3d',
@@ -82,7 +82,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <DashboardLayout sidebar={<AdminSidebar isSuperAdmin={isSuper} />} portalType="admin">
+    <DashboardLayout sidebar={<AdminSidebar isSuperAdmin={isSuper} user={user} />} portalType="admin">
       {children}
     </DashboardLayout>
   );

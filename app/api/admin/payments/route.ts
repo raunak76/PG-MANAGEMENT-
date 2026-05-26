@@ -1,17 +1,9 @@
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
-import { users, payments } from '@/lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { payments } from '@/lib/db/schema';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { generateReceiptNumber } from '@/lib/utils';
-
-async function requireAdmin() {
-  const { userId } = await auth();
-  if (!userId) return null;
-  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
-  return user?.role === 'admin' ? user : null;
-}
+import { getAdminContext } from '@/lib/auth';
 
 const paymentSchema = z.object({
   studentId: z.string().uuid(),
@@ -24,7 +16,7 @@ const paymentSchema = z.object({
 });
 
 export async function GET() {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const allPayments = await db.query.payments.findMany({
@@ -36,7 +28,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const body = await req.json();

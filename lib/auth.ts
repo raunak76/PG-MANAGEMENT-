@@ -1,6 +1,6 @@
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
-import { users, students } from '@/lib/db/schema';
+import { users, students, type User } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -12,92 +12,68 @@ const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || 'super-sec
  * Get the current user's role from the database.
  */
 export async function getUserRole(): Promise<'admin' | 'student' | null> {
-  const { userId } = await auth();
-  if (!userId) {
-    if (process.env.NODE_ENV === 'development') {
-      return 'admin';
-    }
-    return null;
-  }
+  const user = await getDbUser();
+  if (user) return user.role as 'admin' | 'student';
 
-  try {
-    let user = await db.query.users.findFirst({
-      where: eq(users.id, userId),
-    });
+  const student = await getStudentUser();
+  if (student) return 'student';
 
-    const clerkUser = await currentUser();
-    const clerkRole = (clerkUser?.publicMetadata?.role as 'admin' | 'student') || 'admin';
-
-    // If user doesn't exist in DB yet, try to fetch from Clerk and sync
-    if (!user && clerkUser) {
-      user = await syncClerkUser(
-        clerkUser.id,
-        clerkUser.emailAddresses[0]?.emailAddress ?? 'no-email@example.com',
-        `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'New User',
-        clerkUser.imageUrl,
-        clerkRole
-      ) ?? undefined;
-    } else if (user && clerkRole && user.role !== clerkRole) {
-      // If role was updated in Clerk, sync to our DB
-      await db.update(users).set({ role: clerkRole }).where(eq(users.id, userId));
-      user.role = clerkRole;
-    }
-
-    return user?.role ?? null;
-  } catch (error) {
-    console.error('Error in getUserRole:', error);
-    return null;
-  }
+  return null;
 }
 
 /**
  * Get the full user record from the database.
  */
 export async function getDbUser() {
-  const { userId } = await auth();
-  if (!userId) {
-    if (process.env.NODE_ENV === 'development') {
-      return await db.query.users.findFirst({
-        where: eq(users.id, 'mock-admin-id'),
-      }) ?? null;
-    }
-    return null;
-  }
-
+  // 1. Try Clerk auth first
   try {
-    let user = await db.query.users.findFirst({
-      where: eq(users.id, userId),
-
-    });
-
-    const clerkUser = await currentUser();
-    const clerkRole = (clerkUser?.publicMetadata?.role as 'admin' | 'student') || 'admin';
-
-    // If user doesn't exist in DB yet, try to fetch from Clerk and sync
-    if (!user && clerkUser) {
-      const syncedUser = await syncClerkUser(
-        clerkUser.id,
-        clerkUser.emailAddresses[0]?.emailAddress ?? 'no-email@example.com',
-        `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'New User',
-        clerkUser.imageUrl,
-        clerkRole
-      );
-      // Fetch again to get the relations (like student)
-      user = await db.query.users.findFirst({
+    const { userId } = await auth();
+    if (userId) {
+      let user = await db.query.users.findFirst({
         where: eq(users.id, userId),
+      });
 
-      }) ?? syncedUser as any;
-    } else if (user && clerkRole && user.role !== clerkRole) {
-      // If role was updated in Clerk, sync to our DB
-      await db.update(users).set({ role: clerkRole }).where(eq(users.id, userId));
-      user.role = clerkRole;
+      const clerkUser = await currentUser();
+      const clerkRole = (clerkUser?.publicMetadata?.role as 'admin' | 'student') || 'admin';
+
+      // If user doesn't exist in DB yet, try to fetch from Clerk and sync
+      if (!user && clerkUser) {
+        const syncedUser = await syncClerkUser(
+          clerkUser.id,
+          clerkUser.emailAddresses[0]?.emailAddress ?? 'no-email@example.com',
+          `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'New User',
+          clerkUser.imageUrl,
+          clerkRole
+        );
+        user = await db.query.users.findFirst({
+          where: eq(users.id, userId),
+        }) ?? (syncedUser as User);
+      } else if (user && clerkRole && user.role !== clerkRole) {
+        // If role was updated in Clerk, sync to our DB
+        await db.update(users).set({ role: clerkRole }).where(eq(users.id, userId));
+        user.role = clerkRole;
+      }
+
+      if (user) return user;
     }
-
-    return user ?? null;
   } catch (error) {
-    console.error('Error in getDbUser:', error);
-    return null;
+    console.error('Clerk session check failed or skipped:', error);
   }
+
+  // 2. Try custom auth
+  const customUser = await getCustomAuthUser();
+  if (customUser) {
+    return customUser;
+  }
+
+  // 3. Fallback for development if no user is authenticated
+  if (process.env.NODE_ENV === 'development') {
+    return await db.query.users.findFirst({
+      where: eq(users.id, 'mock-admin-id'),
+    }) ?? null;
+  }
+
+  return null;
 }
 
 export async function getStudentUser() {
@@ -117,24 +93,31 @@ export async function getStudentUser() {
       }
       return null;
     }
-  } catch (err) {
+  } catch {
     return null;
   }
   return null;
 }
 
 /**
- * Require admin role — redirect to /sign-in or /student if not admin.
+ * Require admin role — redirect to /sign-in if not admin.
  */
 export async function requireAdmin() {
   if (process.env.NODE_ENV === 'development') {
+    const user = await getDbUser();
+    if (user && user.role === 'admin') return user;
+    const mockUser = await db.query.users.findFirst({
+      where: eq(users.id, 'mock-admin-id'),
+    });
+    if (mockUser) return mockUser;
     return;
   }
-  const { userId } = await auth();
-  if (!userId) redirect('/sign-in');
 
-  const role = await getUserRole();
-  if (role !== 'admin') redirect('/sign-in');
+  const user = await getDbUser();
+  if (!user || user.role !== 'admin') {
+    redirect('/sign-in');
+  }
+  return user;
 }
 
 /**
@@ -227,18 +210,21 @@ export async function getCustomAuthUser() {
  * Require admin (either Clerk or custom auth) - redirect if not authenticated.
  */
 export async function requireAdminAuth() {
-  if (process.env.NODE_ENV === 'development') {
-    return;
-  }
-
-  // Try Clerk auth first
-  const { userId: clerkUserId } = await auth();
-  if (clerkUserId) return;
-
-  // Try custom auth
-  const customUser = await getCustomAuthUser();
-  if (customUser) return;
-
-  // Not authenticated
-  redirect('/sign-in');
+  await requireAdmin();
 }
+
+/**
+ * Retrieve authenticated admin without redirecting (useful in API routes).
+ */
+export async function getAdminContext() {
+  try {
+    const user = await getDbUser();
+    if (user && user.role === 'admin') {
+      return user;
+    }
+  } catch (error) {
+    console.error('Error in getAdminContext:', error);
+  }
+  return null;
+}
+

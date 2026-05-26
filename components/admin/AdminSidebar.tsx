@@ -31,11 +31,13 @@ const navItems = [
 export function AdminSidebar({ 
   isSuperAdmin = false,
   isOpen = false,
-  onClose
+  onClose,
+  user,
 }: { 
   isSuperAdmin?: boolean;
   isOpen?: boolean;
   onClose?: () => void;
+  user?: any;
 }) {
   const pathname = usePathname();
 
@@ -133,15 +135,63 @@ export function AdminSidebar({
 
       {/* User */}
       <div style={{ padding: '1rem 1.25rem', borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <UserButton />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ fontSize: '0.8rem', fontWeight: 700, color: 'white', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {isSuperAdmin ? 'Super Admin' : 'PG Owner'}
-          </p>
-          <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.1rem' }}>
-            {isSuperAdmin ? 'Platform Admin' : 'PG Administrator'}
-          </p>
-        </div>
+        {user?.authType === 'custom' ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%' }}>
+            <div style={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #0060ad, #68abff)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'white',
+              fontWeight: 'bold',
+              fontSize: '0.85rem',
+              flexShrink: 0
+            }}>
+              {user.name ? user.name.split(' ').map((n: string) => n[0]).join('').toUpperCase().substring(0, 2) : 'A'}
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ fontSize: '0.8rem', fontWeight: 700, color: 'white', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {user.name}
+              </p>
+              <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.1rem' }}>
+                {isSuperAdmin ? 'Super Admin' : 'PG Owner'}
+              </p>
+            </div>
+            <form action="/api/auth/logout" method="POST" style={{ margin: 0 }}>
+              <button
+                type="submit"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'rgba(255,255,255,0.4)',
+                  cursor: 'pointer',
+                  padding: '0.25rem',
+                  display: 'flex',
+                  alignItems: 'center'
+                }}
+                className="hover:text-white"
+                title="Sign Out"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </button>
+            </form>
+          </div>
+        ) : (
+          <>
+            <UserButton />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ fontSize: '0.8rem', fontWeight: 700, color: 'white', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {isSuperAdmin ? 'Super Admin' : 'PG Owner'}
+              </p>
+              <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.1rem' }}>
+                {isSuperAdmin ? 'Platform Admin' : 'PG Administrator'}
+              </p>
+            </div>
+          </>
+        )}
       </div>
     </aside>
   );

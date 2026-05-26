@@ -1,20 +1,13 @@
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
-import { users, payments } from '@/lib/db/schema';
+import { payments } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { generateReceiptNumber } from '@/lib/utils';
-
-async function requireAdmin() {
-  const { userId } = await auth();
-  if (!userId) return null;
-  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
-  return user?.role === 'admin' ? user : null;
-}
+import { getAdminContext } from '@/lib/auth';
 
 // PATCH /api/admin/payments/[id] — mark as paid, change status
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const { id } = await params;

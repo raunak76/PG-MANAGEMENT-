@@ -1,19 +1,9 @@
-import { auth } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
-import { users, rooms } from '@/lib/db/schema';
+import { rooms } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-
-async function requireAdmin() {
-  if (process.env.NODE_ENV === 'development') {
-    return { id: 'mock-admin-id', role: 'admin', name: 'Mock Admin' };
-  }
-  const { userId } = await auth();
-  if (!userId) return null;
-  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
-  return user?.role === 'admin' ? user : null;
-}
+import { getAdminContext } from '@/lib/auth';
 
 const roomSchema = z.object({
   roomNumber: z.string().min(1),
@@ -27,7 +17,7 @@ const roomSchema = z.object({
 });
 
 export async function GET() {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const allRooms = await db.query.rooms.findMany({
@@ -39,7 +29,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const admin = await requireAdmin();
+  const admin = await getAdminContext();
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const body = await req.json();

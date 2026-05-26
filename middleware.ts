@@ -1,5 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
+import * as jose from 'jose';
 
 const isPublicRoute = createRouteMatcher([
   '/',
@@ -27,6 +28,25 @@ export default clerkMiddleware(async (auth, req) => {
         headers: requestHeaders,
       }
     });
+  }
+
+  // Check if they are logged in via custom auth (verify admin_token cookie)
+  const token = req.cookies.get('admin_token')?.value;
+  if (token) {
+    try {
+      const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || 'super-secret-jwt-key');
+      const { payload } = await jose.jwtVerify(token, JWT_SECRET);
+      if (payload.userId && payload.role === 'admin') {
+        // Valid custom admin session, let it bypass Clerk protection!
+        return NextResponse.next({
+          request: {
+            headers: requestHeaders,
+          }
+        });
+      }
+    } catch (err) {
+      console.error('Middleware JWT verify error:', err);
+    }
   }
 
   // In development, bypass Clerk redirection for admin routes to allow seamless browser testing without Turnstile Captcha
@@ -62,3 +82,4 @@ export const config = {
     '/(api|trpc)(.*)',
   ],
 };
+
